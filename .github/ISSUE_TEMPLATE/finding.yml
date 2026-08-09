@@ -1,0 +1,76 @@
+name: Finding
+description: A flaw, risk, or disagreement with a stated decision
+title: "[FINDING] "
+labels: ["finding"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reviewing. Disagreement with our stated rationale is more
+        valuable to us than agreement.
+
+        Please read `AUDIT_BRIEF.md` and `DECISIONS.md` first. Findings that
+        cite a specific decision ID are far more actionable than general
+        architectural commentary.
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - critical — would produce silently wrong data or leak sensitive data
+        - major — would require substantial rework if found after building
+        - minor — worth fixing, does not block
+        - question — a clarification or an unexamined assumption
+    validations:
+      required: true
+
+  - type: input
+    id: affects
+    attributes:
+      label: Decision or section affected
+      description: "Decision ID from DECISIONS.md (e.g. D-005), weakness ID (W3), question ID (Q7), or a brief section number."
+      placeholder: "D-007"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+      description: State the defect directly. Assume we are wrong and you are explaining why.
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: "Links to source, file paths, line numbers, benchmarks, or documented failure modes in comparable systems. Reasoning from first principles is acceptable — say so explicitly if that is what it is."
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternative
+    attributes:
+      label: Proposed alternative
+      description: What should we do instead? "Nothing, drop the feature" is a valid answer.
+    validations:
+      required: true
+
+  - type: textarea
+    id: cost
+    attributes:
+      label: Cost of the alternative
+      description: "Build time, operational burden, new dependencies, what it makes worse. A finding without a stated cost is incomplete — the operator has limited time and every alternative trades something away."
+    validations:
+      required: true
+
+  - type: input
+    id: reviewer
+    attributes:
+      label: Reviewer
+      description: "Model name and version, or 'human'. We track which reviewers converge and which diverge."
+      placeholder: "e.g. GPT-5.2 / Gemini 3 Pro / human"
+    validations:
+      required: true
