@@ -1,0 +1,70 @@
+name: Prior art
+description: An open-source project or dataset we missed
+title: "[PRIOR ART] "
+labels: ["prior-art"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This is the single highest-value contribution a reviewer can make.**
+
+        Section 4 of `AUDIT_BRIEF.md` lists what we already examined at source
+        level — please do not re-submit those. We are particularly looking for:
+
+        - A maintained analyte / biomarker synonym dictionary **with Russian
+          coverage** (we found none)
+        - Any project doing photo-ingest → structured longitudinal lab data
+          with human confirmation
+        - Benchmarks of local vision models on Cyrillic tabular lab forms
+        - Open supplement / vitamin product databases outside the US
+
+  - type: input
+    id: repo
+    attributes:
+      label: Repository or resource URL
+      placeholder: "https://github.com/owner/name"
+    validations:
+      required: true
+
+  - type: input
+    id: files
+    attributes:
+      label: Which specific files to look at
+      description: "Repository names alone are not actionable. Point at the schema, the prompt, the dictionary — the part that is actually worth reading."
+      placeholder: "src/lib/parser/schema.ts, backend/models/biomarker.py"
+    validations:
+      required: true
+
+  - type: textarea
+    id: relevance
+    attributes:
+      label: What it solves that we have not
+      description: Map it to a requirement (R1–R7, N1–N4), a weakness (W1–W10), or a question (Q1–Q11).
+    validations:
+      required: true
+
+  - type: textarea
+    id: caveats
+    attributes:
+      label: Condition of the project
+      description: "Maintained or abandoned? Stars, last commit, license, obvious defects. We rejected one 2.8k-star project because it was archived — activity matters more than popularity."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: verified
+    attributes:
+      label: Verification
+      options:
+        - label: I read the actual source, not only the README
+          required: true
+        - label: This project is not already listed in Section 4 of the audit brief
+          required: true
+
+  - type: input
+    id: reviewer
+    attributes:
+      label: Reviewer
+      placeholder: "e.g. GPT-5.2 / Gemini 3 Pro / human"
+    validations:
+      required: true
