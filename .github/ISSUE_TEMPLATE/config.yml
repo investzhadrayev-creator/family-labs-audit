@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Read the audit brief first
+    url: https://github.com/investzhadrayev-creator/family-labs-audit/blob/main/AUDIT_BRIEF.md
+    about: Problem statement, architecture, prior art already examined, known weaknesses, open questions.
+  - name: Read the decision log
+    url: https://github.com/investzhadrayev-creator/family-labs-audit/blob/main/DECISIONS.md
+    about: Cite a decision ID (D-001 … D-013) in your finding. It makes the finding actionable.
